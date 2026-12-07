@@ -14,10 +14,7 @@
     </header>
 
     <main>
-        <form action="welcome.html" 
-              post="post"
-              name="personalInfo"
-              autocomplete="on">
+        <form method="post" action="welcome.html" name="personalInfo" autocomplete="on">
 
             <fieldset>
                 <legend>Personal Information</legend>
@@ -30,12 +27,12 @@
                 <label for="lastName">Last Name</label>
                 <input id="lastName" name="lastName">
                 <br><br>
-                
+
 
                 <label for="dob">Date of Birth *</label><br>
                 <input type="date" id="dob" name="dob" required>
                 <br><br>
-                
+
                 <p>Gender</p>
 
                 <input type="radio" id="male" name="gender" value="Male" required>
@@ -47,8 +44,8 @@
                 <input type="radio" id="other" name="gender" value="Other">
                 <label for="other">Other</label>
 
-            </fieldset>  
-            
+            </fieldset>
+
 
         <fieldset>
             <legend>Contact Information</legend>
@@ -81,8 +78,8 @@
         <fieldset>
             <legend>Employemet Information</legend>
 
-            <lable for="empId">Employee Id</lable> <br>
-            <input type="text" id="empId" name=""empId>
+            <label for="empId">Employee Id</label> <br>
+            <input type="text" id="empId" name="empId">
             <br><br>
 
             <label for="department">Department</label> <br>

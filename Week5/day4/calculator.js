@@ -1,5 +1,6 @@
 function calculator(a, b, operation){
-    return operation(a,b);
+    let result = operation(a,b);
+    console.log(result);
 }
 
 const add = (a, b) => a + b;
@@ -14,4 +15,7 @@ const divide = (a, b) => {
 
 }
 
-console.log(calculator(10, -10, divide))
+calculator(10, -10, divide)
+calculator(10, -10, add)
+calculator(10, -10, subtract)
+calculator(10, 10, multiply)

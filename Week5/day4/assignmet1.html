@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignmet 1</title>
+
+    <style>
+        body{
+            background-color: rgb(227, 229, 238);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        header{
+            text-align: center;
+        }
+
+        main{
+            background-color: rgb(255, 255, 255);
+            max-width: 600px;
+            border-radius: 10px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        #task{
+            width: 75%;
+            padding: 10px;
+            font-size: 18px;
+            border-radius: 15px;
+            border: 1px solid grey;
+        }
+
+        #add{
+            padding: 10px;
+            border-radius: 15px;
+            background-color: rgb(49, 97, 255);
+            border: 1px solid rgb(74, 93, 132);
+            color: azure;
+        }
+
+       .task-btn {
+            padding: 10px;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .complete-btn {
+            background-color: green;
+        }
+
+        .delete-btn {
+            background-color: red;
+        }
+
+        .task-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f1f5f9;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+
+
+    </style>
+
+</head>
+<body>
+    <header>
+        <h1>To Do List</h1>
+        <p>Enter things that need to get done</p>
+    </header>
+    <main>
+        <form id="taskForm">
+            <input type="text" id ="task" placeholder="Enter task">
+            <button id="add" type="submit">Add Task</button>
+        </form>
+        <div id="message"></div>
+        <div id="tasksToComplete">
+            <ul id="list">
+            </ul>
+        </div>
+    </main>
+
+    <script>
+
+        let taskFormElem = document.getElementById("taskForm");
+        let taskInfo = document.getElementById("task");
+        let ulElem = document.getElementById("list");
+        let message = document.createElement("div")
+
+        taskFormElem.append(message);
+
+        taskFormElem.addEventListener("submit", (event) => {
+            event.preventDefault();
+            createTask();
+
+        })
+
+        taskInfo.addEventListener("input", (event)=> {
+                if(taskInfo.value.length > 25){
+                    message.style.color = "red";
+                    message.style.marginTop = "20px";
+                    message.innerHTML = "Task need to be less than 25 charater length"
+                } else {
+                    message.innerHTML = "";
+                }
+            })
+
+
+        function createTask(){
+            let newLi = document.createElement("li")
+            let completeBtn = document.createElement("button");
+            let deleteBtn = document.createElement("button");
+
+
+            completeBtn.innerHTML = "completed";
+            deleteBtn.innerHTML = "delete";
+
+            completeBtn.classList.add("task-btn", "complete-btn");
+            deleteBtn.classList.add("task-btn", "delete-btn");
+
+            let taskDetails = taskInfo.value.trim();
+
+            if(taskDetails === ""){
+                return;
+            }
+
+            let taskActions = document.createElement("div")
+
+            taskActions.classList.add("task-actions");
+            newLi.classList.add("task-row");
+
+            taskActions.append(completeBtn, deleteBtn);
+
+            newLi.append(taskDetails, taskActions);
+            ulElem.append(newLi);
+
+            let input = document.getElementById("task");
+            input.value = ""
+
+
+
+            completeBtn.addEventListener("click", (event)=>{
+                newLi.style.color = "green"
+                newLi.removeChild(completeBtn);
+            })
+
+            deleteBtn.addEventListener("click", (event)=> {
+                ulElem.removeChild(newLi);
+            } )
+
+        }
+
+    </script>
+
+
+</body>
+</html>
